@@ -38,6 +38,31 @@ span:last-child {
 }
 `
 
+const PostBody = styled.div`
+code:not(pre code) {
+  background-color: #e1e5f3;
+  border-radius: 0.25em;
+  padding: 0.12em 0.32em;
+  font-size: 0.88em;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+figure > img {
+  display: block;
+  margin-bottom: 0;
+}
+
+figcaption {
+  margin-top: ${rhythm(0.25)};
+  color: #515151;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+`
+
 const BackLink = styled(Link)`
 display: inline-block;
 margin-top: ${rhythm(1)};
@@ -75,7 +100,7 @@ export default function BlogPost({ data }) {
             </PostTags>
           }
         </PostHeader>
-        <div dangerouslySetInnerHTML={{ __html: post.html }} />
+        <PostBody dangerouslySetInnerHTML={{ __html: post.html }} />
       </article>
       <BackLink to="/blog">&larr; All posts</BackLink>
     </Layout>
