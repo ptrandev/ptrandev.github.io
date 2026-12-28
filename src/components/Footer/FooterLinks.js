@@ -2,11 +2,12 @@ import React from "react";
 import styled from "@emotion/styled";
 
 import { rhythm } from "../../utils/typography";
+import colors from "../../styles/colors";
 
 import { LuGithub, LuLinkedin, LuInstagram, LuFileText, LuGraduationCap } from "react-icons/lu";
 
 const FooterItem = styled.a`
-  color: #f1f1f1;
+  color: ${colors.onFill};
   font-weight: 800;
   text-decoration: none;
   margin-right: ${rhythm(0.5)};

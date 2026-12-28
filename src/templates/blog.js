@@ -27,7 +27,7 @@ flex-wrap: wrap;
 span {
   font-size: 0.65rem;
   text-transform: uppercase;
-  border: 1px solid ${colors.black};
+  border: 1px solid ${colors.text};
   margin-right: ${rhythm(0.25)};
   margin-bottom: ${rhythm(0.25)};
   padding: ${rhythm(0.125)} ${rhythm(0.25)};
@@ -40,7 +40,7 @@ span:last-child {
 
 const PostBody = styled.div`
 code:not(pre code) {
-  background-color: #e1e5f3;
+  background-color: ${colors.codeBackground};
   border-radius: 0.25em;
   padding: 0.12em 0.32em;
   font-size: 0.88em;
@@ -57,7 +57,7 @@ figure > img {
 
 figcaption {
   margin-top: ${rhythm(0.25)};
-  color: #515151;
+  color: ${colors.mutedText};
   font-size: 0.8rem;
   line-height: 1.4;
 }

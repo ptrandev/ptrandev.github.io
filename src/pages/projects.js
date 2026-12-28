@@ -39,8 +39,8 @@ const CardButtons = styled.div`
   }
 
   a:first-of-type {
-    background-color: ${colors.primary};
-    color: ${colors.white};
+    background-color: ${colors.primaryFill};
+    color: ${colors.onFill};
     padding: ${rhythm(0.25)} ${rhythm(0.5)};
     margin-right: ${rhythm(0.5)};
     transition: all 0.15s ease-out;
@@ -48,7 +48,7 @@ const CardButtons = styled.div`
     :hover,
     :focus,
     :active {
-      background-color: ${colors.secondary};
+      background-color: ${colors.secondaryFill};
     }
   }
 
@@ -74,7 +74,7 @@ const CardTags = styled.div`
   span {
     font-size: 0.65rem;
     text-transform: uppercase;
-    border: 1px solid ${colors.black};
+    border: 1px solid ${colors.text};
     margin-right: ${rhythm(0.25)};
     margin-bottom: ${rhythm(0.25)};
     padding: ${rhythm(0.125)} ${rhythm(0.25)};

@@ -1,13 +1,14 @@
 import React from "react"
 import styled from "@emotion/styled"
 import { rhythm } from "../../utils/typography"
+import colors from "../../styles/colors"
 
 const CardElement = styled.div`
 display: flex;
 flex-direction: column;
 height: 100%;
-box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-background: #fff;
+box-shadow: 0 0.125rem 0.25rem ${colors.cardShadow};
+background: ${colors.surface};
 transition: box-shadow 0.3s cubic-bezier(.25,.8,.25,1);
 
 ${props => props.horizontal ? `
@@ -17,7 +18,7 @@ ${props => props.horizontal ? `
 ` : ``}
 
 :hover {
-  box-shadow: ${props => props.hover ? `0 0.5rem 1rem rgba(0, 0, 0, 0.15)`: `0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)`};
+  box-shadow: ${props => props.hover ? `0 0.5rem 1rem ${colors.cardHoverShadow}`: `0 0.125rem 0.25rem ${colors.cardShadow}`};
 }
 
 :last-child {

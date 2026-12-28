@@ -2,12 +2,13 @@ import React from "react"
 import styled from "@emotion/styled"
 
 import { rhythm } from "../../utils/typography"
+import colors from "../../styles/colors"
 
 import FooterLinks from "./FooterLinks"
 
 const FooterElement = styled.footer`
-background-color: #191919;
-color: #f1f1f1;
+background-color: ${colors.footerBackground};
+color: ${colors.onFill};
 flex-shrink: 0;
 padding: ${rhythm(1)} 0;
 `

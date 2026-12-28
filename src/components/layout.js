@@ -4,7 +4,7 @@ import { Global, css } from "@emotion/react"
 import { useStaticQuery, graphql } from "gatsby"
 
 import { rhythm } from "../utils/typography"
-import colors from "../styles/colors"
+import colors, { themeStyles } from "../styles/colors"
 
 import Navbar from "./Navbar/Navbar"
 import Footer from "./Footer/Footer"
@@ -22,6 +22,19 @@ max-width: 768px;
 padding: ${rhythm(1)};
 padding-top: ${rhythm(1.5)};
 flex: 1;
+
+/* The navbar is sticky. This keeps a focused link or a linked heading from
+   stopping underneath it. Phones have a two-row navbar. Do not replace this
+   with scroll-padding on <html>: the page then jumps when focus moves into the
+   navbar. */
+a,
+[id] {
+  scroll-margin-top: ${rhythm(3.5)};
+
+  @media (max-width: 639px) {
+    scroll-margin-top: ${rhythm(4.75)};
+  }
+}
 `
 
 export default function Layout( props ) {
@@ -62,13 +75,15 @@ export default function Layout( props ) {
     <div>
       <Global
         styles={css`
+          ${themeStyles}
+
           * {
             box-sizing: border-box;
           }
           
           html {
-            background-color: ${colors.white};
-            color: ${colors.black};
+            background-color: ${colors.background};
+            color: ${colors.text};
           }
         `}
       />

@@ -1,6 +1,6 @@
 import React from "react"
 
-import colors from "../styles/colors"
+import { palettes } from "../styles/colors"
 
 /**
  * Rendered through Gatsby's Head API, which replaced react-helmet in Gatsby 5.
@@ -11,7 +11,7 @@ const Seo = ({ title, description }) => (
   <>
     <title>{`${title} // Phillip Tran`}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content={colors.primary} />
+    <meta name="theme-color" content={palettes.light.primary} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

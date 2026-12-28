@@ -33,8 +33,8 @@ a {
 }
 
 a:first-of-type {
-  background-color: ${colors.primary};
-  color: ${colors.white};
+  background-color: ${colors.primaryFill};
+  color: ${colors.onFill};
   padding: ${rhythm(0.25)} ${rhythm(0.5)};
   margin-right: ${rhythm(0.5)};
   transition: all 0.15s ease-out;
@@ -42,7 +42,7 @@ a:first-of-type {
   :hover,
   :focus,
   :active {
-    background-color: ${colors.secondary};
+    background-color: ${colors.secondaryFill};
   }
 }
 `
@@ -55,7 +55,7 @@ margin-bottom: ${rhythm(0.25)};
 span {
   font-size: 0.65rem;
   text-transform: uppercase;
-  border: 1px solid ${colors.black};
+  border: 1px solid ${colors.text};
   margin-right: ${rhythm(0.25)};
   margin-bottom: ${rhythm(0.25)};
   padding: ${rhythm(0.125)} ${rhythm(0.25)};
@@ -82,7 +82,7 @@ display: flex;
 flex-direction: column;
 align-items: center;
 text-align: center;
-border: 1px dashed ${colors.black}40;
+border: 1px dashed color-mix(in srgb, ${colors.text} 25%, transparent);
 padding: ${rhythm(2)} ${rhythm(1)};
 margin-bottom: ${rhythm(1)};
 

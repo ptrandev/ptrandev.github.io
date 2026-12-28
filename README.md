@@ -42,8 +42,8 @@ src/
     media/        Music and media markdown
     blog/         Blog post markdown
   templates/      blog.js renders one blog post
-  styles/         colors.js design tokens, typography.css
-  utils/          typography.js (Typography.js + Kirkham theme, Inter)
+  styles/         colors.js light and dark palettes, typography.css
+  utils/          typography.js (Typography.js + Kirkham theme, Inter), theme.js
 static/           Files copied to the site root
 gatsby-node.js    Builds a slug and a page for each blog post
 gatsby-config.js  Site metadata and plugins
@@ -133,14 +133,33 @@ The URLs request `f_auto,q_auto` so Cloudinary picks the format and quality.
 
 ## Styling
 
-Colors live in [src/styles/colors.js](src/styles/colors.js):
+Colors live in [src/styles/colors.js](src/styles/colors.js), as one light palette
+and one dark palette with the same keys. Each key becomes a CSS variable, so a
+component that uses `colors.text` follows the active theme. To add a color, add
+the key to both palettes. Do not write a color value in a component.
 
-| Token | Value |
-| --- | --- |
-| `black` | `#191919` |
-| `white` | `#f1f1f1` |
-| `primary` | `#3a4de8` |
-| `secondary` | `#E32665` |
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `background` | `#f1f1f1` | `#191919` | Page |
+| `surface` | `#fff` | `#242424` | Cards |
+| `text` | `#191919` | `#f1f1f1` | Text and tag borders |
+| `primary` | `#3a4de8` | `#9aa5ff` | Links and icons |
+| `secondary` | `#E32665` | `#ff7aa2` | Link and icon hover |
+| `primaryFill` | `#3a4de8` | `#3a4de8` | Buttons, behind `onFill` text |
+| `secondaryFill` | `#E32665` | `#E32665` | Button hover, behind `onFill` text |
+
+The file also holds the tokens for borders, shadows, code, and the footer.
+
+### Dark mode
+
+The site follows the system theme by default. The button in the navbar switches
+the theme and stores the choice in `localStorage`. If the visitor switches back
+to the system theme, the stored choice is removed and the site follows the
+system again.
+
+[src/utils/theme.js](src/utils/theme.js) holds this logic. `gatsby-ssr.js` puts a
+short script in `<head>` that applies a stored choice before the first paint, so
+the wrong theme does not flash. Printed pages always use the light palette.
 
 Type is Typography.js with the Kirkham theme, overridden to Inter at weights 400
 and 800. See [src/utils/typography.js](src/utils/typography.js). Use `rhythm()`
